@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Airbnb &amp; Uber Background Check</title>
+<meta name="claude:search" content="An interactive presentation about how Airbnb and Uber use automated background checks from Inflection (now Checkr). Click through how the screening works, platform limitations, key statistics, proposed reforms and sources. Colorful purple and orange infographic style, similar to a research poster.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg1:#8e3f94; --bg2:#a93748; --bg3:#f4a261; --bg4:#ffd9b8;
+  --text:#fff; --panel:rgba(74,30,100,.62); --panel2:rgba(255,255,255,.14);
+  --accent:#f2b27a; --lilac:#e0a8f0; --gold:#ffd24a; --line:rgba(255,255,255,.35);
+  --btn:#c97b4a; --ink:#3a1450;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#3a1450; --bg2:#5a1f33; --bg3:#7a4220; --bg4:#3d2a22;
+    --panel:rgba(30,10,45,.7); --panel2:rgba(255,255,255,.08); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#3a1450; --bg2:#5a1f33; --bg3:#7a4220; --bg4:#3d2a22;
+  --panel:rgba(30,10,45,.7); --panel2:rgba(255,255,255,.08); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);
+  background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 35%,var(--bg3) 75%,var(--bg4) 100%) fixed;
+  background-color:var(--bg2);line-height:1.6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;
+  padding:10px 14px;background:var(--panel);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav a{color:var(--text);text-decoration:none;font-size:.82rem;font-weight:500;padding:6px 14px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--btn)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--panel);backdrop-filter:blur(10px)}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+section{margin-top:26px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:28px;padding:26px}
+h1{margin:0;text-align:center;font-size:clamp(1.8rem,5.5vw,3.1rem);line-height:1.15;
+  background:linear-gradient(90deg,#f4a261,#e07a1f,#b9b32f,#a0457a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:brightness(1.25)}
+.sub{text-align:center;font-weight:600;margin:12px 0 0}
+h2{margin:0 0 14px;font-size:clamp(1.4rem,4vw,2rem);color:var(--lilac)}
+.hero{display:grid;grid-template-columns:1fr 1.6fr;gap:24px;align-items:center}
+.hero h2{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:0}
+.hero p{margin:0;font-weight:500;border-left:2px solid var(--line);padding-left:22px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.step{background:var(--panel2);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left}
+.step b{display:block;font-size:.8rem;color:var(--gold);letter-spacing:.06em}
+.step span{font-weight:600}
+.step[aria-pressed="true"],.step:hover{background:var(--btn);border-color:#fff}
+.detail{margin-top:14px;padding:16px 18px;border-radius:18px;background:var(--panel2);min-height:84px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:10px 22px;font-weight:600}
+.tab[aria-selected="true"]{background:var(--btn);border-color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{border-radius:20px;border:2px solid var(--line);padding:18px 12px;text-align:center;background:var(--panel2)}
+.stat .n{display:block;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;line-height:1.1}
+.stat small{display:block;margin-top:6px;opacity:.9}
+.stat:nth-child(1){background:rgba(110,50,130,.65)}
+.stat:nth-child(2) .n{color:#ff8a7a}.stat:nth-child(3) .n{color:#ffc9a0}.stat:nth-child(4) .n{color:var(--gold)}
+.stat[aria-pressed="true"],.stat:hover{border-color:#fff;transform:translateY(-3px)}
+.stat{transition:transform .15s}
+.acc{border:2px solid var(--line);border-radius:18px;margin-top:10px;background:var(--panel2);overflow:hidden}
+.acc button{all:unset;box-sizing:border-box;width:100%;padding:14px 18px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.acc button::after{content:"+";font-size:1.3rem;line-height:1}
+.acc button[aria-expanded="true"]::after{content:"−"}
+.acc button:focus-visible,.step:focus-visible,.tab:focus-visible,.stat:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.acc div{padding:0 18px 16px}
+.acc[hidden],.acc div[hidden]{display:none}
+ol.src{padding-left:20px;margin:0}
+ol.src li{margin-bottom:12px;overflow-wrap:anywhere}
+a{color:var(--text)}
+.hint{font-size:.85rem;opacity:.85;margin:0 0 12px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}.hero p{border-left:0;padding-left:0;border-top:2px solid var(--line);padding-top:16px}
+  .flow{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:20px}
+}
+</style>
+</head>
+<body>
+<nav id="top">
+  <a href="#intro">Overview</a><a href="#how">How it works</a><a href="#limits">Limitations</a>
+  <a href="#numbers">By the numbers</a><a href="#reform">Path to reform</a><a href="#sources">Sources</a>
+</nav>
+<main>
+  <header class="card">
+    <h1>Airbnb &amp; Uber Background Check</h1>
+    <p class="sub">Who gets banned and why: Uncovering the controversial algorithms facing wave after wave of lawsuits</p>
+  </header>
+
+  <section id="intro" class="card hero">
+    <h2>Uber &amp; Airbnb Background</h2>
+    <p>Airbnb and Uber rely on the little-known company Inflection (now Checkr) to screen millions of users. In just a matter of seconds, the algorithm generates a risk report, and the platforms use that report to decide who gets to drive, rent, or book. If the algorithm flags a user, they are instantly banned from the platform. This automated pass/fail decision can cut someone off from essential income or housing, often without a human ever reviewing the case.</p>
+  </section>
+
+  <section id="how" class="card">
+    <h2>Input and Output</h2>
+    <p class="hint">Click each step to see what happens.</p>
+    <div class="flow" id="flow"></div>
+    <div class="detail" id="flowDetail" aria-live="polite"></div>
+  </section>
+
+  <section id="limits" class="card">
+    <h2>Platform Limitations</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-k="airbnb">Airbnb Limitations</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="uber">Uber Limitations</button>
+    </div>
+    <div class="detail" id="limitDetail" aria-live="polite"></div>
+  </section>
+
+  <section id="numbers" class="card">
+    <h2>By the Numbers</h2>
+    <p class="hint">Click a card for the full story.</p>
+    <div class="stats" id="stats"></div>
+    <div class="detail" id="statDetail" aria-live="polite"></div>
+  </section>
+
+  <section id="reform" class="card">
+    <h2>Path to Reform</h2>
+    <p class="hint">Why the lawsuits keep coming, and what would fix it. Click to expand.</p>
+    <div id="acc"></div>
+  </section>
+
+  <section id="sources" class="card">
+    <h2>Sources</h2>
+    <ol class="src">
+      <li>Berger Montague. (n.d.). Taylor v. Inflection Risk Solutions, LLC – Inaccurate background checks settlement. <a href="https://bergermontague.com/cases/inaccurate-background-check-case-4-million-dollar-settlement/" target="_blank" rel="noopener">bergermontague.com</a></li>
+      <li>Goggins, B. R., Jacobson, M., &amp; West, M. (2025, January). Findings from an analysis of states with high and low disposition completion rates: A SEARCH report. SEARCH, The National Consortium for Justice Information and Statistics. <a href="https://www.search.org/wp-content/uploads/5-Dispo-Final-Report-Jan-2025.pdf" target="_blank" rel="noopener">search.org</a></li>
+      <li>Ice, S. (2026, December 5). Background check accuracy: What the research and the public record show. employmentscreening.services. <a href="https://employmentscreening.services/guides/background-check-accuracy-research/" target="_blank" rel="noopener">employmentscreening.services</a></li>
+      <li>Background checks for service hosts. (2026). Airbnb; Airbnb, Inc. <a href="https://www.airbnb.com/help/article/3909" target="_blank" rel="noopener">airbnb.com</a></li>
+      <li>Inflection’s SafeDecision API. (2026). Inflection; Inflection Risk Solutions, LLC. <a href="https://www.inflection.com/solutions/safedecision-api" target="_blank" rel="noopener">inflection.com</a></li>
+      <li>Cole, S. (2022, October 11). ‘Consumers Get Screwed’: Airbnb’s and Uber’s Background-Check Company Keeps Getting Sued. VICE. <a href="https://www.vice.com/en/article/consumers-get-screwed-airbnbs-and-ubers-background-check-company-keeps-getting-sued/" target="_blank" rel="noopener">vice.com</a></li>
+    </ol>
+  </section>
+</main>
+<script>
+const flow=[
+ {n:"STEP 1",t:"Input",d:"Inflection uses its SafeDecision API to conduct background checks. The algorithm uses your name and date of birth to look for matches."},
+ {n:"STEP 2",t:"Search",d:"Your name and date of birth are matched against criminal records, sex offender registries, and global watchlists."},
+ {n:"STEP 3",t:"Output",d:"If a background check is failed, the user is banned from the platform. This pass/fail decision can cut someone off from essential income or housing, often without a human ever reviewing the case."}
+];
+const limits={
+ airbnb:"Background checks can’t guarantee future crimes, local laws may restrict algorithm access to certain public records, and public criminal data may not be up to date.",
+ uber:"Users with the same name could be mixed up (false identity matching), and public records could be out of date."
+};
+const stats=[
+ {n:"Input and Output",big:"Input & Output",t:"How the check works",d:"Inflection uses its SafeDecision API to conduct background checks. The algorithm uses your name and date of birth to look for matches in criminal records, sex offender registries, and global watchlists. If a background check is failed, the user is banned from the platform.",s:"Inflection’s SafeDecision API (2026)"},
+ {n:"27%",t:"Arrests without a recorded outcome",d:"According to state record office reporting, on average 73% of arrests in state databases actually have a final disposition recorded. That means 27% slip through the cracks, causing automated APIs in Uber’s system to flag dismissed or unresolved charges as active red flags.",s:"Goggins et al. (2025)"},
+ {n:"99.6%",t:"Claimed accuracy rate",d:"Screening trade associations often cite a 99.6% accuracy rate based on low formal dispute rates. However, even a 0.4% to 1% error rate across millions of users translates into tens of thousands of wrongful bans.",s:"Ice (2026)"},
+ {n:"40,000",t:"Consumers in the Taylor v. Inflection settlement",d:"In Taylor v. Inflection Risk Solutions, Airbnb’s background check vendor paid $4 million to settle claims on behalf of nearly 40,000 consumers whose records were inaccurately reported.",s:"Berger Montague (n.d.)"}
+];
+const reform=[
+ {h:"Why the lawsuits keep coming",b:"Uber and Airbnb keep getting sued because their background checks don’t match how safe they say their platforms are. Plaintiffs in the federal sexual-assault litigation against Uber allege that its checks used no biometric data like fingerprints and relied on weak public databases instead of the FBI database taxis use."},
+ {h:"A transparent, auditable standard",b:"Both Uber and Airbnb need to implement a transparent, auditable screening standard with a consistently monitored, built-in appeals process to address the continuous security breaches within the background checks and further prevent future lawsuits."},
+ {h:"Fingerprint-based checks for high-risk roles",b:"For high-risk roles like drivers and hosts with physical access to people, that means fingerprint-based or equivalent checks."},
+ {h:"Independent audits and published error rates",b:"Vendors and consumers should face independent audits with published error rates."},
+ {h:"Fast, human-reviewed appeals",b:"Anyone flagged should get a fast, human-reviewed appeal. Stricter screening can shut out people with old or minor records, which is why the appeals process matters as much as the tougher checks."},
+ {h:"Honest marketing",b:"Both companies should also state plainly in their marketing what their checks do and don’t cover."}
+];
+const $=s=>document.querySelector(s);
+// flow
+const fl=$("#flow"),fd=$("#flowDetail");
+flow.forEach((s,i)=>{
+  const b=document.createElement("button");b.className="step";b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<b>${s.n}</b><span>${s.t}</span>`;
+  b.onclick=()=>{[...fl.children].forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");fd.textContent=s.d};
+  fl.appendChild(b); if(i===0)b.click();
+});
+// limits
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
+  $("#limitDetail").textContent=limits[t.dataset.k];
+});
+$("#limitDetail").textContent=limits.airbnb;
+// stats
+const sc=$("#stats"),sd=$("#statDetail");
+stats.forEach((s,i)=>{
+  const b=document.createElement("button");b.className="stat";b.setAttribute("aria-pressed","false");
+  b.innerHTML=i===0?`<span class="n" style="font-size:1.25rem">Input &amp; Output</span><small>How it works</small>`:`<span class="n">${s.n}</span><small>${s.t}</small>`;
+  b.onclick=()=>{[...sc.children].forEach(c=>c.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
+    sd.innerHTML="";const p=document.createElement("p");p.style.margin="0 0 8px";p.textContent=s.d;
+    const c=document.createElement("small");c.textContent="Source: "+s.s;sd.append(p,c)};
+  sc.appendChild(b);
+});
+sc.children[1].click();
+// accordion
+const ac=$("#acc");
+reform.forEach((r,i)=>{
+  const w=document.createElement("div");w.className="acc";
+  const b=document.createElement("button");b.textContent=r.h;b.setAttribute("aria-expanded","false");
+  const d=document.createElement("div");d.hidden=true;d.textContent=r.b;
+  b.onclick=()=>{const o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",!o);d.hidden=o};
+  w.append(b,d);ac.appendChild(w);
+});
+// nav highlight
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
